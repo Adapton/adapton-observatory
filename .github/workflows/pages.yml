@@ -1,0 +1,34 @@
+name: Pages
+# Deploy the Observatory: the pinned Fumola wasm runtime (fumola-runtime.json, fetched by tools/fetch-runtime.sh from
+# the version Fumola published) beside site/, to GitHub Pages. Nothing is built here: Fumola builds its runtime, and the
+# Observatory pins one version of it, as Adapton/adapton-consensus pins commits.
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The pinned Fumola runtime
+        run: tools/fetch-runtime.sh
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

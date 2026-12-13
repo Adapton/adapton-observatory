@@ -1,0 +1,6 @@
+{
+  "repository": "Adapton/fumola",
+  "hash": "42825d85630fcdb1",
+  "commit": "42a8aea704bb748b7dae69d2f1ab0cbe4624d1f3",
+  "note": "the Fumola wasm runtime the Observatory runs: a version Fumola's Pages workflow published (gh-pages: v/HASH/), built from this commit"
+}

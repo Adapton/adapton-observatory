@@ -2,10 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-<!-- nav: begin --><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Fumola — web play</title>
-    <meta name="description" content="Write Fumola in the browser, with the library beside you. Highlighted by the language's own lexer.">
+    <title>Adapton Observatory</title>
+    <meta name="description" content="Explore the space and time of computation: write and run Fumola programs in the browser, and explore the demanded computation graphs and histories they leave behind.">
     <style>
       /* The palette is the Fumola VS Code theme's, the same one the homepage
          uses, and the token kinds below map onto its scopes. */
@@ -69,6 +68,11 @@
       .bar label { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
       .bar input { accent-color: var(--blue); margin: 0; }
       #status { color: var(--dim); }
+      .bar .home { white-space: nowrap; }
+      .bar .related { display: flex; gap: 0.7rem; }
+      .bar .related a { color: var(--dim); }
+      .bar .related a:hover { color: var(--blue); }
+      @media (max-width: 720px) { .bar .related { display: none; } }
 
       .panes { flex: 1; display: flex; min-height: 0; }
 
@@ -601,10 +605,16 @@
   <body>
     <div class="shell">
       <header class="bar">
-        <a class="home" href="/">fumola</a>
+        <a class="home" href="./" title="Adapton Observatory: explore the space and time of computation">adapton observatory</a>
         <span>/</span>
-        <span class="here">web play</span>
+        <span class="here">play</span>
         <span class="spacer"></span>
+        <nav class="related" aria-label="Related projects">
+          <a href="https://adapton.org/">adapton</a>
+          <a href="https://fumola.org/">fumola</a>
+          <a href="https://github.com/Adapton/adapton-consensus">consensus</a>
+          <a href="https://github.com/Adapton/adapton-observatory">source</a>
+        </nav>
         <label title="Keep the graph and the top-level bindings between runs, so an edit repairs what the last one built. Off, each run starts from the instance as it was before anything ran.">
           <input type="checkbox" id="persist"> keep state between runs
         </label>
@@ -695,7 +705,7 @@
         fumola_tokens,
         fumola_modules,
         fumola_module_source,
-      } from "../fumola_wasm.js";
+      } from "./runtime/fumola_wasm.js";
 
       const $ = (id) => document.getElementById(id);
       const rowEl = document.createElement("div");
@@ -1837,8 +1847,8 @@
       const loadThree = async () => {
         if (three) return three;
         const [THREE, orbit] = await Promise.all([
-          import("../vendor/three.module.min.js"),
-          import("../vendor/OrbitControls.js"),
+          import("./vendor/three.module.min.js"),
+          import("./vendor/OrbitControls.js"),
         ]);
         three = { THREE, OrbitControls: orbit.OrbitControls };
         return three;
