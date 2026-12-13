@@ -27,7 +27,7 @@ and their node diff, drawn in one canvas with a crossfader.
    Fumola's own.
 2. **A default visualization, in Fumola**: a library function from a `PeekInfo.History` to a scene (`objects`,
    `outline`), using what the history alone says (nodes by name and version, edges, the event order for playback), so
-   any conforming history is a scene with no producer-specific code.
+   any agreeing history is a scene with no producer-specific code.
 3. **Loading in the page**: open a file, or a URL (for example a consensus run's artifact), validate it as the consensus
    shape, hand it to the runtime, and run the default visualization over it.
 4. **Fixtures**: one history each from Fumola, adapton-rs and adapton-ml for adapton-consensus's merge sort experiment

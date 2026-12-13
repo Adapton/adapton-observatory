@@ -5,7 +5,7 @@
 Adapton Observatory is an interactive, programmable environment for exploring incremental computation: write and run
 [Fumola](https://fumola.org/) programs in the browser, and explore the demanded computation graphs and histories they
 leave behind, in three dimensions. It is meant to become a common visual language for Adapton across languages and
-implementations: histories from any implementation that conforms to
+implementations: histories from any implementation that agrees with
 [adapton-consensus](https://github.com/Adapton/adapton-consensus) (Fumola, [adapton-rs](https://github.com/Adapton/adapton-rs),
 [adapton-ml](https://github.com/Adapton/adapton-ml), and future ones), visualized by programs written in Fumola.
 
